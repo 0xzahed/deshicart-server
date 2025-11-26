@@ -112,7 +112,22 @@ app.post("/api/products", async (req, res) => {
       .json({ message: "Error creating product", error: error.message });
   }
 });
+// Backend: server.js বা routes file এ add করুন
+app.put("/api/products/:id", async (req, res) => {
+  try {
+    const { id } = req.params;
+    const updatedData = req.body;
 
+    // MongoDB এ product update করুন
+    const result = await Product.findByIdAndUpdate(id, updatedData, {
+      new: true,
+    });
+
+    res.json(result);
+  } catch (error) {
+    res.status(500).json({ message: error.message });
+  }
+});
 // Delete product
 app.delete("/api/products/:id", async (req, res) => {
   try {
